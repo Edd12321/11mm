@@ -478,7 +478,7 @@ bool verify(fastio&& in, string const& filename = {}, bool reset = false) {
 							if (fnd == str2stmt.end() || fnd->second.kind == stmt::IN_ESSENTIAL_HYP || fnd->second.kind == stmt::IN_FLOATING_HYP)
 								return error("No such active label " + tok + " in provable assertion " + labstr);
 							if (compressed
-							&& (fnd->second.kind == stmt::ESSENTIAL_HYP || fnd->second.kind == stmt::IN_FLOATING_HYP)
+							&& (fnd->second.kind == stmt::ESSENTIAL_HYP || fnd->second.kind == stmt::FLOATING_HYP)
 							&& (mandhyps_unordered.find(&fnd->second) != mandhyps_unordered.end()))
 								return error("Hypothesis " + tok + " is not non-mandatory");
 							steps.push_back(step{step::STATEMENT, 0, &fnd->second});
