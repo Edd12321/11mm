@@ -344,7 +344,7 @@ bool verify(fastio&& in, string const& filename = {}, bool reset = false) {
 				string var = std::move(tok);
 				auto fnd = str2sym.find(var);
 				if (fnd == str2sym.end() || fnd->second.kind != sym::VARIABLE)
-					return error("No such active variable symbol " + tok);
+					return error("No such active variable symbol " + var);
 
 				if (!rdtok() || tok != "$.")
 					return error("Expected end of floating hypothesis");
