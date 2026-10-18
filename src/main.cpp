@@ -514,6 +514,7 @@ bool verify(fastio&& in, string const& filename = {}, bool reset = false) {
 										if (c == '(') {
 											if (!rdcom())
 												return false;
+											in_ws = true;
 											continue;
 										} else return error("(char #" + to_string(charcnt) + ") Unexpected character in provable assertion " + labstr);
 									}
@@ -718,6 +719,7 @@ int main(int argc, char **argv) {
 			FILE *fin = fopen(argv[i], "rb");
 			if (!fin) {
 				perror(argv[i]);
+				ret = false;
 				continue;
 			}
 			v = verify(fin, argv[i], true);
