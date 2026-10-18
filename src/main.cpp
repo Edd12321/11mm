@@ -467,6 +467,8 @@ bool verify(fastio&& in, string const& filename = {}, bool reset = false) {
 						if (compressed) {
 							if (tok == ")")
 								break;
+							if (tok == "?")
+								return error("Question mark shouldn't be here in provable assertion " + labstr);
 						} else {
 							if (tok == "$.")
 								break;
@@ -480,7 +482,7 @@ bool verify(fastio&& in, string const& filename = {}, bool reset = false) {
 							if (compressed
 							&& (fnd->second.kind == stmt::ESSENTIAL_HYP || fnd->second.kind == stmt::FLOATING_HYP)
 							&& (mandhyps_unordered.find(&fnd->second) != mandhyps_unordered.end()))
-								return error("Hypothesis " + tok + " is not non-mandatory");
+								return error("Hypothesis " + tok + " should be non-mandatory in provable assertion " + labstr);
 							steps.push_back(step{step::STATEMENT, 0, &fnd->second});
 						}
 					}
